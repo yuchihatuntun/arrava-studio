@@ -1,0 +1,1114 @@
+/* ========== 编辑器 / 阅读视图顶部渐变封面横幅 ========== */
+.arrava-editor-banner {
+    position: relative;
+    width: 100%;
+    /* 与正文同宽并居中：跟随 Obsidian 的「可读行宽」设置 */
+    max-width: var(--file-line-width, 700px);
+    height: 240px;
+    margin: 0 auto 20px auto;
+    /* 圆角卡片图，不做透明渐变 */
+    border-radius: 16px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    flex-shrink: 0;
+}
+
+.arrava-editor-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 偏上对齐，优先保住人物头部构图（数值越小越靠顶部） */
+    object-position: center 20%;
+    display: block;
+}
+
+.arrava-has-banner .cm-sizer,
+.arrava-has-banner .markdown-preview-sizer {
+    position: relative;
+    z-index: 1;
+}
+
+.arrava-has-banner.cm-scroller,
+.arrava-has-banner.markdown-preview-view {
+    padding-top: 0 !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== Home 主标签页（Bases 画廊风格） ========== */
+.arrava-home-view {
+    height: 100%;
+    overflow-y: auto;
+    padding: 12px 24px 36px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+}
+
+/* 顶部工具栏 */
+.arrava-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 6px 0 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    position: sticky;
+    top: -12px;
+    background: var(--background-primary);
+    z-index: 20;
+}
+
+.arrava-toolbar-left,
+.arrava-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.arrava-view-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-normal);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.arrava-result-count {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.arrava-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.arrava-tool-btn:hover {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+.arrava-tool-btn.is-active {
+    background: var(--background-modifier-hover);
+    color: var(--interactive-accent);
+    border-color: var(--background-modifier-border);
+}
+
+.arrava-tool-btn.is-primary {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+.arrava-tool-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 搜索展开输入框 */
+.arrava-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.arrava-search-input {
+    height: 26px;
+    width: 170px;
+    padding: 0 8px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-secondary);
+    color: var(--text-normal);
+}
+
+.arrava-search-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+/* 工具栏下拉菜单 */
+.arrava-popover-anchor {
+    position: relative;
+}
+
+.arrava-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 180px;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.arrava-popover-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-normal);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    text-align: left;
+    width: 100%;
+}
+
+.arrava-popover-item:hover {
+    background: var(--background-modifier-hover);
+}
+
+.arrava-popover-item.is-selected {
+    color: var(--interactive-accent);
+    font-weight: 600;
+}
+
+/* 分组标题 */
+.arrava-group {
+    margin-top: 20px;
+}
+
+.arrava-group-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.arrava-group-prefix {
+    color: var(--text-muted);
+}
+
+.arrava-group-name {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+/* 卡片网格（5 列自适应，复刻截图比例） */
+.arrava-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.arrava-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.arrava-card:hover {
+    border-color: var(--background-modifier-border-hover);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+}
+
+/* 封面区域（无封面时呈浅灰占位块） */
+.arrava-card-cover-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--background-secondary);
+    overflow: hidden;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* 发布前健康检查：封面右上角的小状态点 */
+.arrava-health-dots {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--background-primary) 68%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    border: 1px solid color-mix(in srgb, var(--background-primary) 40%, transparent);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    z-index: 2;
+}
+
+.arrava-health-dot {
+    --dot-color: var(--text-muted);
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot-color);
+    box-shadow:
+        0 0 0 1.5px color-mix(in srgb, var(--dot-color) 28%, transparent),
+        0 0 8px color-mix(in srgb, var(--dot-color) 55%, transparent);
+    cursor: help;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arrava-health-dot:hover {
+    transform: scale(1.25);
+    box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--dot-color) 35%, transparent),
+        0 0 12px color-mix(in srgb, var(--dot-color) 70%, transparent);
+}
+
+/* 悬停时的自定义提示气泡（替代延迟较高的原生 title） */
+.arrava-health-dot::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: -4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: #fff;
+    background: rgba(24, 24, 27, 0.92);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transform: translateY(-3px);
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 5;
+}
+
+.arrava-health-dot:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.arrava-card-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 卡片属性内容 */
+.arrava-card-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.arrava-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-normal);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 卡片上的分类 / 标签胶囊（可点击筛选） */
+.arrava-card-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.arrava-pill {
+    --pill-color: var(--interactive-accent);
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--pill-color) 32%, transparent);
+    font-size: 10.5px;
+    line-height: 1.45;
+    background: color-mix(in srgb, var(--pill-color) 16%, transparent);
+    color: color-mix(in srgb, var(--pill-color) 78%, var(--text-normal));
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.arrava-pill:hover {
+    background: color-mix(in srgb, var(--pill-color) 26%, transparent);
+    border-color: var(--pill-color);
+    color: color-mix(in srgb, var(--pill-color) 88%, var(--text-normal));
+}
+
+.arrava-pill-cat {
+    font-weight: 600;
+}
+
+.arrava-pill.is-active {
+    background: color-mix(in srgb, var(--pill-color) 32%, transparent);
+    border-color: var(--pill-color);
+    color: color-mix(in srgb, var(--pill-color) 92%, var(--text-normal));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--pill-color) 40%, transparent);
+}
+
+/* 工具栏中的已激活筛选条件 */
+.arrava-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 4px;
+}
+
+.arrava-filter-chip {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--interactive-accent);
+    background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+    color: var(--interactive-accent);
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.arrava-filter-chip:hover {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent, #fff);
+}
+
+.arrava-card-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.arrava-card-label {
+    font-size: 11px;
+    color: var(--text-faint);
+    line-height: 1.2;
+}
+
+.arrava-card-value {
+    font-size: 12px;
+    color: var(--text-normal);
+    word-break: break-all;
+    line-height: 1.35;
+}
+
+/* 圆形 Draft 勾选按钮 */
+.arrava-draft-btn {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border-radius: 9999px;
+    border: 1.5px solid var(--text-faint);
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: all 0.15s ease;
+}
+
+.arrava-draft-btn:hover {
+    border-color: var(--interactive-accent);
+}
+
+.arrava-draft-btn.is-checked {
+    background: #2f80ed;
+    border-color: #2f80ed;
+    color: #fff;
+}
+
+.arrava-draft-btn svg {
+    width: 11px;
+    height: 11px;
+}
+
+.arrava-empty {
+    padding: 48px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ========== :::note 等提示框模拟 ========== */
+.arrava-callout {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 4px solid var(--arrava-co-color, #3b82f6);
+    background: color-mix(in srgb, var(--arrava-co-color, #3b82f6) 9%, transparent);
+}
+
+.arrava-callout-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--arrava-co-color, #3b82f6);
+    margin-bottom: 6px;
+}
+
+.arrava-callout-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-normal);
+}
+
+.arrava-callout-note {
+    --arrava-co-color: #3b82f6;
+}
+
+.arrava-callout-tip {
+    --arrava-co-color: #10b981;
+}
+
+.arrava-callout-important {
+    --arrava-co-color: #8b5cf6;
+}
+
+.arrava-callout-warning {
+    --arrava-co-color: #f59e0b;
+}
+
+.arrava-callout-caution {
+    --arrava-co-color: #ef4444;
+}
+
+/* ========== Expressive Code 增强块 ========== */
+.arrava-ec-wrap {
+    margin: 14px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--code-background);
+}
+
+.arrava-ec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: var(--font-monospace);
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--background-modifier-border);
+    color: var(--text-normal);
+}
+
+.arrava-ec-lang {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.arrava-ec-body {
+    padding: 10px 0;
+    overflow-x: auto;
+    font-family: var(--font-monospace);
+    font-size: var(--code-size, 0.88em);
+    line-height: 1.6;
+}
+
+.arrava-ec-line {
+    display: flex;
+    padding: 0 12px;
+    white-space: pre;
+}
+
+.arrava-ec-line.is-highlight {
+    background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+    box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+.arrava-ec-ln {
+    width: 2.2em;
+    flex-shrink: 0;
+    user-select: none;
+    text-align: right;
+    padding-right: 12px;
+    color: var(--text-faint);
+}
+
+.arrava-ec-collapse {
+    border-top: 1px dashed var(--background-modifier-border);
+    border-bottom: 1px dashed var(--background-modifier-border);
+    background: color-mix(in srgb, var(--background-secondary) 55%, transparent);
+}
+
+.arrava-ec-collapse>summary {
+    cursor: pointer;
+    padding: 3px 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    list-style: none;
+}
+
+.arrava-ec-collapse>summary:hover {
+    color: var(--text-normal);
+}
+
+/* ========== Live Preview（编辑视图）实时装饰 ========== */
+.cm-line.arrava-lp-callout {
+    border-left: 4px solid var(--arrava-co-color, #3b82f6);
+    background: color-mix(in srgb, var(--arrava-co-color, #3b82f6) 9%, transparent);
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+.cm-line.arrava-lp-callout-start {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding-top: 4px !important;
+}
+
+.cm-line.arrava-lp-callout-end {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding-bottom: 4px !important;
+}
+
+.cm-line.arrava-lp-note {
+    --arrava-co-color: #3b82f6;
+}
+
+.cm-line.arrava-lp-tip {
+    --arrava-co-color: #10b981;
+}
+
+.cm-line.arrava-lp-important {
+    --arrava-co-color: #8b5cf6;
+}
+
+.cm-line.arrava-lp-warning {
+    --arrava-co-color: #f59e0b;
+}
+
+.cm-line.arrava-lp-caution {
+    --arrava-co-color: #ef4444;
+}
+
+/* 代码块顶部 title 栏：融入原生代码块底色，不重复画外框 */
+.arrava-lp-code-title {
+    display: flex;
+    align-items: center;
+    padding: 2px 6px 5px;
+    margin: 0 0 4px 0;
+    border-bottom: 1px dashed var(--background-modifier-border);
+    font-size: 11.5px;
+    font-family: var(--font-monospace);
+    font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    padding-right: 4.5rem; /* 给右上角原生 Shell / 复制按钮让位 */
+    user-select: none;
+}
+
+.arrava-lp-code-title-lang {
+    display: none; /* 不再重复显示 BASH，避免和原生 Shell 重叠 */
+}
+
+/* 代码高亮行 {3-4} */
+.cm-line.arrava-lp-code-hl {
+    background: color-mix(in srgb, var(--interactive-accent) 14%, transparent) !important;
+    box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+/* 标记为 collapse={...} 的行（编辑态保持可编辑，仅做视觉提示） */
+.cm-line.arrava-lp-code-collapse {
+    opacity: 0.72;
+    border-left: 2px dashed var(--text-faint);
+}
+
+/* ========== 新建文章工作台弹窗 ========== */
+.modal.arrava-newpost-modal {
+    --modal-width: 980px;
+    width: min(980px, calc(100vw - 48px));
+    max-width: 980px;
+}
+
+.arrava-newpost-modal .modal-content {
+    max-height: 86vh;
+    overflow-y: auto;
+}
+
+.arrava-newpost-modal h3 {
+    margin-top: 0;
+}
+
+.arrava-newpost-modal .hidden {
+    display: none !important;
+}
+
+.arrava-newpost-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 20px;
+    align-items: start;
+}
+
+.arrava-newpost-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.arrava-newpost-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--background-secondary) 55%, transparent);
+}
+
+.arrava-newpost-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+.arrava-newpost-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.arrava-newpost-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-normal);
+}
+
+.arrava-newpost-modal .arrava-input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+
+.arrava-newpost-modal select.dropdown {
+    width: 100%;
+}
+
+.arrava-newpost-modal textarea.arrava-input {
+    resize: vertical;
+    min-height: 68px;
+}
+
+.arrava-newpost-field.is-invalid .arrava-input {
+    border-color: var(--text-error, #ef4444);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-error, #ef4444) 40%, transparent);
+}
+
+.arrava-newpost-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.arrava-newpost-hint.is-error {
+    color: var(--text-error, #ef4444);
+}
+
+.arrava-newpost-hint.is-warn {
+    color: var(--color-orange, #f59e0b);
+}
+
+.arrava-newpost-subfield {
+    margin-top: 2px;
+}
+
+/* 草稿开关 */
+.arrava-newpost-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.arrava-switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.arrava-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.arrava-switch-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--background-modifier-border);
+    border-radius: 999px;
+    transition: background 0.18s ease;
+    cursor: pointer;
+}
+
+.arrava-switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.18s ease;
+}
+
+.arrava-switch input:checked + .arrava-switch-slider {
+    background: var(--interactive-accent);
+}
+
+.arrava-switch input:checked + .arrava-switch-slider::before {
+    transform: translateX(16px);
+}
+
+.arrava-newpost-switch-text {
+    font-size: 12px;
+    color: var(--text-normal);
+}
+
+/* 标签胶囊输入 */
+.arrava-tags-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-primary);
+    min-height: 36px;
+    cursor: text;
+}
+
+.arrava-tags-list {
+    display: contents;
+}
+
+.arrava-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--interactive-accent);
+    background: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--interactive-accent) 32%, transparent);
+}
+
+.arrava-tag-remove {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: none;
+    height: auto;
+}
+
+.arrava-newpost-modal .arrava-tags-input {
+    flex: 1;
+    min-width: 120px;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 2px 0 !important;
+    height: auto;
+    outline: none;
+    font-size: 12px;
+}
+
+.arrava-tag-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.arrava-tag-suggestion {
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--background-secondary);
+    color: var(--text-muted);
+    font-size: 10.5px;
+    cursor: pointer;
+    box-shadow: none;
+    height: auto;
+}
+
+.arrava-tag-suggestion:hover {
+    border-color: var(--interactive-accent);
+    color: var(--interactive-accent);
+}
+
+.arrava-tag-suggestion.is-selected {
+    background: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+    border-color: color-mix(in srgb, var(--interactive-accent) 32%, transparent);
+    color: var(--interactive-accent);
+    font-weight: 600;
+}
+
+/* 封面选择与拖拽 */
+.arrava-cover-box {
+    position: relative;
+    border: 1px dashed var(--background-modifier-border);
+    border-radius: 10px;
+    padding: 8px;
+    background: var(--background-secondary);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.arrava-cover-box.is-dragover {
+    border-color: var(--interactive-accent);
+    background: color-mix(in srgb, var(--interactive-accent) 8%, var(--background-secondary));
+}
+
+.arrava-cover-preview {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-primary);
+    color: var(--text-muted);
+    font-size: 11.5px;
+}
+
+.arrava-cover-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.arrava-preview-cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 11.5px;
+    background: var(--background-secondary);
+}
+
+.arrava-cover-invalid {
+    color: var(--text-error, #ef4444);
+    font-size: 11.5px;
+}
+
+.arrava-cover-clear {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    height: auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.arrava-cover-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+    max-height: 140px;
+    overflow-y: auto;
+    margin-top: 4px;
+    padding: 2px;
+}
+
+.arrava-cover-thumb {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--background-secondary);
+    cursor: pointer;
+    height: auto;
+    box-shadow: none;
+}
+
+.arrava-cover-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.arrava-cover-thumb:hover {
+    border-color: color-mix(in srgb, var(--interactive-accent) 50%, transparent);
+}
+
+.arrava-cover-thumb.is-selected {
+    border-color: var(--interactive-accent);
+}
+
+/* 更多设置 */
+.arrava-newpost-more summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 2px;
+}
+
+.arrava-newpost-more-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 12px 12px;
+    border: 1px dashed var(--background-modifier-border);
+    border-radius: 10px;
+}
+
+/* 右栏预览 */
+.arrava-newpost-preview {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.arrava-preview-block {
+    padding: 10px 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px;
+    background: var(--background-primary);
+}
+
+.arrava-preview-block-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+}
+
+.arrava-preview-card {
+    cursor: default;
+}
+
+.arrava-preview-card .arrava-pill,
+.arrava-preview-card .arrava-draft-btn {
+    pointer-events: none;
+    cursor: default;
+}
+
+.arrava-preview-card .arrava-card-cover-wrap {
+    aspect-ratio: 16 / 9;
+}
+
+.arrava-preview-path {
+    font-size: 11.5px;
+    font-family: var(--font-monospace);
+    color: var(--text-normal);
+    line-height: 1.55;
+    word-break: break-all;
+}
+
+.arrava-preview-fm summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.arrava-preview-yaml {
+    margin: 8px 0 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--background-secondary);
+    font-size: 11px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 220px;
+    overflow: auto;
+}
+
+/* 底部操作栏 */
+.arrava-newpost-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--background-modifier-border);
+}
+
+.arrava-newpost-status {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 0;
+}
+
+.arrava-newpost-status.is-error {
+    color: var(--text-error, #ef4444);
+}
+
+.arrava-newpost-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 780px) {
+    .arrava-newpost-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .arrava-newpost-preview {
+        position: static;
+    }
+}

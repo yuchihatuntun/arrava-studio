@@ -1,0 +1,9 @@
+{
+    "id": "arrava-studio",
+    "name": "Arrava Studio",
+    "version": "0.1.0",
+    "minAppVersion": "1.5.0",
+    "description": "Arrava 本地可视化方案",
+    "author": "Tuntun Yuchiha",
+    "isDesktopOnly": true
+}
