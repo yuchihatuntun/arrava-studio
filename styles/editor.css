@@ -1,0 +1,186 @@
+/* ========== :::note 等提示框模拟 ========== */
+.arrava-callout {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 4px solid var(--arrava-co-color, #3b82f6);
+    background: color-mix(in srgb, var(--arrava-co-color, #3b82f6) 9%, transparent);
+}
+
+.arrava-callout-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--arrava-co-color, #3b82f6);
+    margin-bottom: 6px;
+}
+
+.arrava-callout-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-normal);
+}
+
+.arrava-callout-note {
+    --arrava-co-color: #3b82f6;
+}
+
+.arrava-callout-tip {
+    --arrava-co-color: #10b981;
+}
+
+.arrava-callout-important {
+    --arrava-co-color: #8b5cf6;
+}
+
+.arrava-callout-warning {
+    --arrava-co-color: #f59e0b;
+}
+
+.arrava-callout-caution {
+    --arrava-co-color: #ef4444;
+}
+
+/* ========== Expressive Code 增强块 ========== */
+.arrava-ec-wrap {
+    margin: 14px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--code-background);
+}
+
+.arrava-ec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: var(--font-monospace);
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--background-modifier-border);
+    color: var(--text-normal);
+}
+
+.arrava-ec-lang {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.arrava-ec-body {
+    padding: 10px 0;
+    overflow-x: auto;
+    font-family: var(--font-monospace);
+    font-size: var(--code-size, 0.88em);
+    line-height: 1.6;
+}
+
+.arrava-ec-line {
+    display: flex;
+    padding: 0 12px;
+    white-space: pre;
+}
+
+.arrava-ec-line.is-highlight {
+    background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+    box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+.arrava-ec-ln {
+    width: 2.2em;
+    flex-shrink: 0;
+    user-select: none;
+    text-align: right;
+    padding-right: 12px;
+    color: var(--text-faint);
+}
+
+.arrava-ec-collapse {
+    border-top: 1px dashed var(--background-modifier-border);
+    border-bottom: 1px dashed var(--background-modifier-border);
+    background: color-mix(in srgb, var(--background-secondary) 55%, transparent);
+}
+
+.arrava-ec-collapse>summary {
+    cursor: pointer;
+    padding: 3px 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    list-style: none;
+}
+
+.arrava-ec-collapse>summary:hover {
+    color: var(--text-normal);
+}
+
+/* ========== Live Preview（编辑视图）实时装饰 ========== */
+.cm-line.arrava-lp-callout {
+    border-left: 4px solid var(--arrava-co-color, #3b82f6);
+    background: color-mix(in srgb, var(--arrava-co-color, #3b82f6) 9%, transparent);
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+.cm-line.arrava-lp-callout-start {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding-top: 4px !important;
+}
+
+.cm-line.arrava-lp-callout-end {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding-bottom: 4px !important;
+}
+
+.cm-line.arrava-lp-note {
+    --arrava-co-color: #3b82f6;
+}
+
+.cm-line.arrava-lp-tip {
+    --arrava-co-color: #10b981;
+}
+
+.cm-line.arrava-lp-important {
+    --arrava-co-color: #8b5cf6;
+}
+
+.cm-line.arrava-lp-warning {
+    --arrava-co-color: #f59e0b;
+}
+
+.cm-line.arrava-lp-caution {
+    --arrava-co-color: #ef4444;
+}
+
+/* 代码块顶部 title 栏：融入原生代码块底色，不重复画外框 */
+.arrava-lp-code-title {
+    display: flex;
+    align-items: center;
+    padding: 2px 6px 5px;
+    margin: 0 0 4px 0;
+    border-bottom: 1px dashed var(--background-modifier-border);
+    font-size: 11.5px;
+    font-family: var(--font-monospace);
+    font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    padding-right: 4.5rem; /* 给右上角原生 Shell / 复制按钮让位 */
+    user-select: none;
+}
+
+.arrava-lp-code-title-lang {
+    display: none; /* 不再重复显示 BASH，避免和原生 Shell 重叠 */
+}
+
+/* 代码高亮行 {3-4} */
+.cm-line.arrava-lp-code-hl {
+    background: color-mix(in srgb, var(--interactive-accent) 14%, transparent) !important;
+    box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+/* 标记为 collapse={...} 的行（编辑态保持可编辑，仅做视觉提示） */
+.cm-line.arrava-lp-code-collapse {
+    opacity: 0.72;
+    border-left: 2px dashed var(--text-faint);
+}

@@ -1,0 +1,535 @@
+/* ========== Planner 工作台 ========== */
+.modal.arrava-planner-modal {
+    --modal-width: 640px;
+    width: min(640px, calc(100vw - 48px));
+    max-width: 640px;
+}
+
+.arrava-planner-modal .modal-content {
+    max-height: 86vh;
+    overflow-y: auto;
+}
+
+.arrava-planner-modal .arrava-newpost-field {
+    margin-bottom: 10px;
+}
+
+.arrava-planner-modal .arrava-input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+}
+
+.arrava-planner-modal select.dropdown {
+    width: 100%;
+}
+
+.arrava-planner-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.arrava-planner-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--background-modifier-border);
+}
+
+.arrava-planner-modal-spacer {
+    flex: 1;
+}
+
+.arrava-planner-view {
+    height: 100%;
+    overflow-y: auto;
+    padding: 12px 24px 36px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+}
+
+.arrava-planner-toolbar {
+    position: sticky;
+    top: -12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0 12px;
+    margin-bottom: 8px;
+    background: var(--background-primary);
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.arrava-planner-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.arrava-planner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.arrava-planner-count {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.arrava-planner-segment {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+}
+
+.arrava-planner-seg-btn {
+    height: 24px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.arrava-planner-seg-btn.is-active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent, #fff);
+}
+
+.arrava-planner-filter {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 28px 0 8px !important;
+    font-size: 11.5px;
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+}
+
+.arrava-planner-view select.arrava-planner-filter {
+    padding-right: 28px !important;
+    background-position: right 8px center;
+}
+
+.arrava-planner-search {
+    height: 28px;
+    min-height: 28px;
+    width: 200px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+}
+
+.arrava-planner-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--text-normal);
+    cursor: pointer;
+}
+
+.arrava-planner-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.arrava-planner-save-status {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.arrava-planner-body {
+    padding-top: 8px;
+}
+
+.arrava-planner-empty {
+    padding: 18px 10px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11.5px;
+}
+
+/* 分组 / 轨道列表 */
+.arrava-planner-group {
+    margin-bottom: 14px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--background-secondary) 42%, transparent);
+    padding: 8px 10px 10px;
+}
+
+.arrava-planner-group-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-normal);
+    padding: 2px 2px;
+}
+
+.arrava-planner-group-summary::-webkit-details-marker {
+    display: none;
+}
+
+.arrava-planner-group-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.arrava-planner-group-name {
+    font-weight: 700;
+}
+
+.arrava-planner-group-sub {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.arrava-planner-group-cat {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--background-secondary);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.arrava-planner-group-count {
+    margin-left: auto;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.arrava-planner-group-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    margin-left: 2px;
+    flex-shrink: 0;
+}
+
+.arrava-planner-group-actions .arrava-planner-icon-btn {
+    width: 22px;
+    height: 22px;
+}
+
+.arrava-planner-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    min-height: 12px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+
+.arrava-planner-task-list.is-dragover,
+.arrava-planner-column.is-dragover {
+    background: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+    outline: 1px dashed var(--interactive-accent);
+    outline-offset: 2px;
+}
+
+/* 任务卡片 */
+.arrava-planner-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 11px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    background: var(--background-primary);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.arrava-planner-card:hover {
+    border-color: var(--background-modifier-border-hover);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.arrava-planner-card.is-dragging {
+    opacity: 0.45;
+}
+
+.arrava-planner-card.is-dragover {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.arrava-planner-card-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.arrava-planner-drag-handle {
+    color: var(--text-faint);
+    font-size: 11px;
+    letter-spacing: -2px;
+    cursor: grab;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.arrava-planner-card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-normal);
+    cursor: pointer;
+    flex: 1;
+    min-width: 80px;
+}
+
+.arrava-planner-card-title:hover {
+    color: var(--interactive-accent);
+}
+
+.arrava-planner-status-pill {
+    --status-color: var(--interactive-accent);
+    height: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--status-color) 36%, transparent);
+    background: color-mix(in srgb, var(--status-color) 14%, transparent);
+    color: color-mix(in srgb, var(--status-color) 82%, var(--text-normal));
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    cursor: pointer;
+    box-shadow: none;
+    white-space: nowrap;
+}
+
+.arrava-planner-status-pill:hover {
+    background: color-mix(in srgb, var(--status-color) 24%, transparent);
+    border-color: var(--status-color);
+}
+
+.arrava-planner-priority {
+    --priority-color: var(--text-muted);
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--priority-color) 14%, transparent);
+    color: color-mix(in srgb, var(--priority-color) 82%, var(--text-normal));
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.arrava-planner-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.arrava-planner-tags .arrava-pill {
+    pointer-events: none;
+    cursor: default;
+    padding: 1px 7px;
+    font-size: 10px;
+}
+
+.arrava-planner-meta-text {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.arrava-planner-desc {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-75, var(--text-muted));
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.arrava-planner-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+}
+
+.arrava-planner-meta a {
+    color: var(--interactive-accent);
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.arrava-planner-track-label {
+    margin-left: auto;
+    opacity: 0.8;
+}
+
+.arrava-planner-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.arrava-planner-progress {
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--background-secondary);
+    overflow: hidden;
+}
+
+.arrava-planner-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--interactive-accent);
+    transition: width 0.2s ease;
+}
+
+.arrava-planner-progress-text {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.arrava-planner-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.arrava-planner-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-normal);
+    cursor: pointer;
+}
+
+.arrava-planner-check-item input {
+    margin: 2px 0 0;
+    accent-color: var(--interactive-accent);
+    flex-shrink: 0;
+}
+
+.arrava-planner-check-item input:checked + span {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.arrava-planner-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-top: 2px;
+}
+
+.arrava-planner-icon-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrava-planner-icon-btn:hover:not(:disabled) {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+.arrava-planner-icon-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* 看板视图 */
+.arrava-planner-kanban {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.arrava-planner-column {
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    padding: 9px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--background-secondary) 45%, transparent);
+    transition: background 0.15s ease;
+}
+
+.arrava-planner-column-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 2px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.arrava-planner-column-count {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.arrava-planner-column-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+@media (max-width: 900px) {
+    .arrava-planner-kanban {
+        grid-template-columns: 1fr;
+    }
+
+    .arrava-planner-form-row {
+        grid-template-columns: 1fr;
+    }
+}
